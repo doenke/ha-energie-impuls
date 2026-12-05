@@ -1,4 +1,4 @@
-name: Validate HACS Repository
+name: Validate Marketplace Repository
 on:
   push:
     branches:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate HACS repository
+      - name: Validate Marketplace repository
         uses: hacs/action@main
         with:
           category: "integration"

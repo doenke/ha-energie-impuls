@@ -49,9 +49,9 @@ Nicht unterstützt sind Geräte, die nicht über das Energie-Impuls-Portal errei
 
 ---
 
-## 🔧 Installation über HACS (empfohlen)
+## 🔧 Installation über den Marketplace (empfohlen)
 
-1. Öffne HACS → **Integrationen**
+1. Öffne den Marketplace → **Integrationen**
 2. Klicke auf das Menü (⋮) → **Benutzerdefiniertes Repository hinzufügen**
 3. Gib `https://github.com/doenke/ha-energie-impuls` ein und wähle **Integration** als Typ.
 4. Installiere **Energie Impuls** und starte Home Assistant neu.
@@ -231,7 +231,7 @@ expose:
 ## 🗑️ Entfernen
 
 1. **Einstellungen → Geräte & Dienste → Energie Impuls → ⋮ → Löschen**.
-2. Bei Installation über HACS: in HACS die Integration **Energie Impuls** entfernen; bei manueller Installation den Ordner `config/custom_components/energie_impuls/` löschen.
+2. Bei Installation über den Marketplace: im Marketplace die Integration **Energie Impuls** entfernen; bei manueller Installation den Ordner `config/custom_components/energie_impuls/` löschen.
 3. Home Assistant neu starten.
 
 Wallboxen, die aus dem Konto entfernt wurden, verschwinden automatisch; verwaiste Geräte können außerdem auf der Geräteseite gelöscht werden.

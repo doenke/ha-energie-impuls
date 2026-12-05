@@ -1,14 +1,22 @@
 {
   "domain": "energie_impuls",
   "name": "Energie Impuls",
-  "codeowners": ["@doenke"],
+  "categories": [
+    "energy.solar_batteries",
+    "energy.ev_charging"
+  ],
+  "codeowners": [
+    "@doenke"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/doenke/ha-energie-impuls",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/doenke/ha-energie-impuls/issues",
-  "loggers": ["custom_components.energie_impuls"],
+  "loggers": [
+    "custom_components.energie_impuls"
+  ],
   "quality_scale": "platinum",
   "requirements": [],
   "version": "2.0.0"

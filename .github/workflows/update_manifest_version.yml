@@ -30,8 +30,12 @@ jobs:
           git remote set-url origin https://x-access-token:${TOKEN}@github.com/${{ github.repository }}
           git fetch origin
           git checkout main || git checkout -b main origin/main
-          git commit -am "Set version to $VERSION in manifest.json"
-          git push origin main
+          if git diff --quiet; then
+            echo "manifest.json already has version $VERSION"
+          else
+            git commit -am "Set version to $VERSION in manifest.json"
+            git push origin main
+          fi
 
 
 

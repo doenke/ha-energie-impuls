@@ -1,0 +1,162 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Energie Impuls",
+        "description": "Log in with your energie-impuls.site account.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "Username (e-mail) of your Energie Impuls account.",
+          "password": "Password of your Energie Impuls account."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "The password of {username} was rejected. Please enter the current password.",
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "Current password of your Energie Impuls account."
+        }
+      },
+      "reconfigure": {
+        "title": "Change credentials",
+        "description": "Update the credentials of your Energie Impuls account.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "Username (e-mail) of your Energie Impuls account.",
+          "password": "Password of your Energie Impuls account."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid username or password.",
+      "cannot_connect": "Could not connect to Energie Impuls. Please try again later.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Re-authentication was successful.",
+      "reconfigure_successful": "The credentials have been updated.",
+      "wrong_account": "The credentials belong to a different account. Please add that account as a new integration."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Charging automation",
+        "description": "Thresholds of the PV dependent automatic modes.",
+        "data": {
+          "auto_min_pv": "Minimum PV power",
+          "auto_minutes": "Duration above/below threshold"
+        },
+        "data_description": {
+          "auto_min_pv": "From this PV power on the automations switch to their “above threshold” mode.",
+          "auto_minutes": "How long the threshold must be exceeded or undercut without interruption before switching."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pv_power": {
+        "name": "PV power"
+      },
+      "grid_export_power": {
+        "name": "Grid export"
+      },
+      "battery_charge_power": {
+        "name": "Battery charging"
+      },
+      "household_power": {
+        "name": "Household"
+      },
+      "battery_soc": {
+        "name": "Battery state of charge"
+      },
+      "solar_production_today": {
+        "name": "Solar production today"
+      },
+      "battery_charge_today": {
+        "name": "Battery charge today"
+      },
+      "battery_discharge_today": {
+        "name": "Battery discharge today"
+      },
+      "solar_production_yesterday": {
+        "name": "Solar production yesterday"
+      },
+      "status": {
+        "name": "Status"
+      },
+      "status_short": {
+        "name": "Status (short)"
+      },
+      "status_code": {
+        "name": "Status code"
+      },
+      "power": {
+        "name": "Charging power"
+      }
+    },
+    "switch": {
+      "locked": {
+        "name": "Lock"
+      },
+      "surplus_charging": {
+        "name": "Surplus charging"
+      },
+      "automation_enabled": {
+        "name": "Automation active"
+      }
+    },
+    "select": {
+      "charge_mode": {
+        "name": "Charge mode",
+        "state": {
+          "immediate": "Immediate charging",
+          "surplus": "Surplus only",
+          "hybrid": "Hybrid charging",
+          "locked": "Do not charge"
+        }
+      },
+      "automatic_mode": {
+        "name": "Automatic mode",
+        "state": {
+          "immediate": "Immediate charging",
+          "surplus": "Surplus only",
+          "hybrid_automatic": "Hybrid automatic",
+          "surplus_overnight": "Surplus, full by morning",
+          "hybrid_overnight": "Hybrid, full by morning",
+          "manual": "Manual"
+        }
+      }
+    },
+    "number": {
+      "hybrid_charging_current": {
+        "name": "Hybrid charging current"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Authentication with Energie Impuls failed. Please re-authenticate."
+    },
+    "update_failed": {
+      "message": "Error fetching data from Energie Impuls: {error}"
+    },
+    "communication_error": {
+      "message": "The command could not be sent to the wallbox: {error}"
+    },
+    "invalid_hybrid_current": {
+      "message": "The hybrid charging current must be 0 (off) or at least {min} A."
+    }
+  }
+}

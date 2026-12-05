@@ -1,52 +1,76 @@
-from homeassistant.components.number import NumberEntity
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
-from .devices import EnergieImpulsWallboxDeviceInfoMixin
-from .const import DOMAIN,CONF_AUTO_SWITCH_ENTITY
-import logging
+"""Numbers of the Energie Impuls integration."""
 
-_LOGGER = logging.getLogger(__name__)
+from __future__ import annotations
+
+from homeassistant.components.number import (
+    NumberDeviceClass,
+    NumberEntity,
+    NumberEntityDescription,
+    NumberMode,
+)
+from homeassistant.const import UnitOfElectricCurrent
+from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+
+from .const import DOMAIN, HYBRID_MAX_CURRENT, HYBRID_MIN_CURRENT
+from .entity import EnergieImpulsAutomationEntity, async_setup_wallbox_entities
+from .models import EnergieImpulsConfigEntry
+
+# Commands are sent to the cloud one at a time.
+PARALLEL_UPDATES = 1
+
+HYBRID_CURRENT_NUMBER = NumberEntityDescription(
+    key="hybrid_charging_current",
+    translation_key="hybrid_charging_current",
+    native_min_value=0,
+    native_max_value=HYBRID_MAX_CURRENT,
+    native_step=1,
+    native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+    device_class=NumberDeviceClass.CURRENT,
+    mode=NumberMode.SLIDER,
+)
 
 
-async def async_setup_entry(hass, entry, async_add_entities):
-    coordinator = hass.data[DOMAIN]["coordinator_wallbox"]
-    entity = HybridChargingCurrentNumber(hass, coordinator)
-    async_add_entities([entity], update_before_add=True)
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: EnergieImpulsConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
+    """Set up the numbers."""
+    data = entry.runtime_data
+    async_setup_wallbox_entities(
+        entry,
+        async_add_entities,
+        lambda wallbox_id: [
+            HybridChargingCurrentNumber(
+                data.wallbox,
+                wallbox_id,
+                HYBRID_CURRENT_NUMBER,
+                data.async_get_automation(hass, entry, wallbox_id),
+            )
+        ],
+    )
 
 
-class HybridChargingCurrentNumber(EnergieImpulsWallboxDeviceInfoMixin,CoordinatorEntity, NumberEntity):
-    def __init__(self, hass, coordinator):
-        super().__init__(coordinator)
-        self.hass = hass
-        self._attr_name = "Hybridladestrom"
-        self._attr_unique_id = "energie_impuls_hybrid_current"
-        self._attr_device_class = "current"
-        self._attr_unit_of_measurement = "A"
-        self._attr_native_min_value = 0
-        self._attr_native_max_value = 16
-        self._attr_native_step = 1
-        self._attr_icon = "mdi:battery-plus"
-        self._state = None
+class HybridChargingCurrentNumber(EnergieImpulsAutomationEntity, NumberEntity):
+    """Minimum current taken from grid or battery while charging in hybrid mode."""
 
     @property
-    def native_value(self):
-        try:
-            return self.coordinator.data["_set_point"].get("hybrid_charging_current") or 0
-        except Exception as e:
-            _LOGGER.error(f"Hybridwert nicht verfügbar: {e}")
-            return 0
+    def native_value(self) -> float:
+        """Return the hybrid charging current (0 = hybrid charging off)."""
+        return float(self.setpoint.get("hybrid_charging_current") or 0)
 
-    async def async_set_native_value(self, value: float):
-        if int(value) in (1, 2, 3, 4, 5):
-            _LOGGER.warning(f"Wert {value} ist nicht erlaubt – wird ignoriert.")
-            return
-
-        try:
-            payload = {
-                "hybrid_charging_current": None if int(value) == 0 else int(value)
-            }
-
-            await self.coordinator.async_set_wallbox_mode(payload)
-            await self.hass.data[DOMAIN][CONF_AUTO_SWITCH_ENTITY].async_turn_off()
-
-        except Exception as e:
-            _LOGGER.error(f"Fehler beim Setzen von hybrid_charging_current: {e}")
+    async def async_set_native_value(self, value: float) -> None:
+        """Change the hybrid charging current."""
+        current = int(value)
+        if 0 < current < HYBRID_MIN_CURRENT:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="invalid_hybrid_current",
+                translation_placeholders={"min": str(HYBRID_MIN_CURRENT)},
+            )
+        self.automation.async_disable()
+        await self.coordinator.async_set_setpoint(
+            self.wallbox_id, {"hybrid_charging_current": current or None}
+        )

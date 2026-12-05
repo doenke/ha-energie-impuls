@@ -1,34 +1,162 @@
 {
   "config": {
-    "abort": {
-      "options_updated": "Optionen erfolgreich gespeichert."
-    },
     "step": {
       "user": {
         "title": "Verbindung zu Energie Impuls",
-        "description": "Bitte gib deine Zugangsdaten ein.",
+        "description": "Melde dich mit deinem Konto von energie-impuls.site an.",
         "data": {
           "username": "Benutzername",
           "password": "Passwort"
+        },
+        "data_description": {
+          "username": "Benutzername (E-Mail) deines Energie-Impuls-Kontos.",
+          "password": "Passwort deines Energie-Impuls-Kontos."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Das Passwort für {username} wurde abgelehnt. Bitte gib das aktuelle Passwort ein.",
+        "data": {
+          "password": "Passwort"
+        },
+        "data_description": {
+          "password": "Aktuelles Passwort deines Energie-Impuls-Kontos."
+        }
+      },
+      "reconfigure": {
+        "title": "Zugangsdaten ändern",
+        "description": "Aktualisiere die Zugangsdaten deines Energie-Impuls-Kontos.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "username": "Benutzername (E-Mail) deines Energie-Impuls-Kontos.",
+          "password": "Passwort deines Energie-Impuls-Kontos."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Benutzername oder Passwort ist falsch.",
+      "cannot_connect": "Energie Impuls ist nicht erreichbar. Bitte versuche es später erneut.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet.",
+      "reauth_successful": "Die Anmeldung war erfolgreich.",
+      "reconfigure_successful": "Die Zugangsdaten wurden aktualisiert.",
+      "wrong_account": "Die Zugangsdaten gehören zu einem anderen Konto. Bitte richte dieses Konto als neue Integration ein."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ladeautomatik",
+        "description": "Schwellwerte für die PV-abhängigen Automatikmodi.",
+        "data": {
+          "auto_min_pv": "Mindest-PV-Leistung",
+          "auto_minutes": "Dauer der Über-/Unterschreitung"
+        },
+        "data_description": {
+          "auto_min_pv": "Ab dieser PV-Leistung schalten die Automatiken auf den Modus „über Schwelle“.",
+          "auto_minutes": "So lange muss die Schwelle ununterbrochen über- bzw. unterschritten sein, bevor umgeschaltet wird."
         }
       }
     }
   },
-  "options": {
-    "abort": {
-      "options_updated": "Optionen erfolgreich gespeichert."
+  "entity": {
+    "sensor": {
+      "pv_power": {
+        "name": "PV-Erzeugung"
+      },
+      "grid_export_power": {
+        "name": "Netzeinspeisung"
+      },
+      "battery_charge_power": {
+        "name": "Batterie-Ladung"
+      },
+      "household_power": {
+        "name": "Haushalt"
+      },
+      "battery_soc": {
+        "name": "Batterie Ladezustand"
+      },
+      "solar_production_today": {
+        "name": "Solarproduktion heute"
+      },
+      "battery_charge_today": {
+        "name": "Batterie-Ladung heute"
+      },
+      "battery_discharge_today": {
+        "name": "Batterie-Entladung heute"
+      },
+      "solar_production_yesterday": {
+        "name": "Solarproduktion gestern"
+      },
+      "status": {
+        "name": "Status"
+      },
+      "status_short": {
+        "name": "Status (kurz)"
+      },
+      "status_code": {
+        "name": "Statuscode"
+      },
+      "power": {
+        "name": "Ladeleistung"
+      }
     },
-    "step": {
-      "init": {
-        "title": "Erweiterte Optionen",
-        "description": "Einstellungen für den Automatikmodus",
-        "data": {
-          "username": "Benutzername",
-          "password": "Passwort",
-          "auto_min_pv": "Mindest-PV-Leistung in kW",
-          "auto_minutes": "Dauer der Über-/Unterschreitung in Minuten"
+    "switch": {
+      "locked": {
+        "name": "Sperre"
+      },
+      "surplus_charging": {
+        "name": "Überschussladen"
+      },
+      "automation_enabled": {
+        "name": "Automatik aktiv"
+      }
+    },
+    "select": {
+      "charge_mode": {
+        "name": "Lademodus",
+        "state": {
+          "immediate": "Sofortladen",
+          "surplus": "reines Überschussladen",
+          "hybrid": "Hybridladen",
+          "locked": "nicht laden"
+        }
+      },
+      "automatic_mode": {
+        "name": "Automatikmodus",
+        "state": {
+          "immediate": "Sofortladen",
+          "surplus": "reines Überschussladen",
+          "hybrid_automatic": "Hybridautomatik",
+          "surplus_overnight": "Überschuss, über Nacht voll",
+          "hybrid_overnight": "Hybrid, über Nacht voll",
+          "manual": "Manuell"
         }
       }
+    },
+    "number": {
+      "hybrid_charging_current": {
+        "name": "Hybridladestrom"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Die Anmeldung bei Energie Impuls ist fehlgeschlagen. Bitte melde dich erneut an."
+    },
+    "update_failed": {
+      "message": "Fehler beim Abrufen der Daten von Energie Impuls: {error}"
+    },
+    "communication_error": {
+      "message": "Der Befehl konnte nicht an die Wallbox gesendet werden: {error}"
+    },
+    "invalid_hybrid_current": {
+      "message": "Der Hybridladestrom muss 0 (aus) oder mindestens {min} A betragen."
     }
   }
 }
